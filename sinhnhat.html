@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Lì xì sinh nhật Thuận Quí</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🎉 Tặng Quà sinh nhật cho Thuận Quí 🎁</h1>
+  <p>Chọn mệnh giá bằng thanh kéo:</p>
+
+  <div class="slider-group">
+    <input type="range" id="amount-slider" min="0" max="8" step="1" value="0"
+           oninput="updateLabel(this.value)" onchange="showQRByIndex(this.value)">
+    <label id="amount-label">0K</label>
+  </div>
+
+  <div id="qr-container">
+    <p>Hãy Quét Để Tặng Quà Sinh Nhật Cho Thuận Quí:</p>
+    <img id="qr-image" src="" alt="QR Code">
+  </div>
+
+  <script>
+    const amounts = [
+      "0K", "300K", "400K", "500K", "600K", "700K", "800K", "900K", "1 Triệu"
+    ];
+    const qrFiles = [
+      null, "300.jpg", "400.jpg", "500.jpg", "600.jpg", "700.jpg", "800.jpg", "900.jpg", "1000.jpg"
+    ];
+
+    function updateLabel(index) {
+      document.getElementById('amount-label').textContent = amounts[index];
+    }
+
+    function showQRByIndex(index) {
+      const qrContainer = document.getElementById('qr-container');
+      const qrImage = document.getElementById('qr-image');
+      const file = qrFiles[index];
+
+      if (!file) {
+        qrContainer.style.display = 'none';
+        qrImage.src = "";
+      } else {
+        qrImage.src = `qr/${file}`;
+        qrContainer.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
